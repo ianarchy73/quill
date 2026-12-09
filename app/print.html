@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Quill export</title>
+<link rel="stylesheet" href="css/doc.css">
+<style>
+  :root { --doc-ink: #1F1E1A; --doc-muted: #55534C; --doc-rule: #C9C5BB; --doc-table-head: #F1EFE9; --doc-mark: #FFF0A0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .doc { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .q-page-break, .q-section-break, div[data-type="page-break"], div[data-type="section-break"] { break-after: page; height: 0; overflow: hidden; margin: 0; padding: 0; border: 0; }
+  .q-page-break *, .q-section-break * { display: none; }
+  .doc h1, .doc h2, .doc h3 { break-after: avoid; }
+  .doc img, .doc tr { break-inside: avoid; }
+  .q-title-page { break-after: page; text-align: center; padding-top: 30%; }
+  .q-title-page h1 { font-size: 2.6em; padding-top: 0; }
+  .q-title-page p { color: #55534C; font-size: 1.2em; text-indent: 0; }
+</style>
+</head>
+<body>
+<div id="doc" class="doc"></div>
+<script>
+  window.renderDoc = function ({ html, page }) {
+    const el = document.getElementById('doc');
+    el.style.setProperty('--doc-font', `"${page.font || 'Georgia'}"`);
+    el.style.setProperty('--doc-size', (page.fontSize || 12) + 'pt');
+    el.style.setProperty('--doc-lh', page.lineHeight || 1.5);
+    el.style.setProperty('--doc-after', (page.paraAfter ?? 8) + 'pt');
+    el.style.setProperty('--doc-first', (page.firstLineIndent || 0) + 'in');
+    el.innerHTML = html;
+    // remove a trailing page break so no blank last page is produced
+    const last = el.lastElementChild;
+    if (last && /page-break|section-break/.test(last.className + (last.dataset.type || ''))) last.remove();
+    const imgs = [...el.querySelectorAll('img')];
+    return Promise.all(imgs.map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; })))
+      .then(() => document.fonts.ready).then(() => true);
+  };
+</script>
+</body>
+</html>

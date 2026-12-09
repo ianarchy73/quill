@@ -1,0 +1,15 @@
+.bloom { animation: bloom 380ms var(--ease-spring) both; }
+@keyframes bloom { from { opacity: 0; transform: scale(.9); } }
+.pulse { animation: pulse 640ms var(--ease-spring); }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+.leaving { transition: opacity 180ms var(--ease-in), transform 180ms var(--ease-in) !important; opacity: 0 !important; transform: scale(.8) !important; }
+
+::view-transition-old(root) { animation: 220ms var(--ease-in) both vtOut; }
+::view-transition-new(root) { animation: 320ms var(--ease-out) 60ms both vtIn; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

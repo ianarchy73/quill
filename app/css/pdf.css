@@ -1,0 +1,20 @@
+.pdfv { display: grid; grid-template-rows: var(--topbar-h) auto minmax(0, 1fr); height: 100%; }
+.pdf-info { margin: 12px 16px 0; }
+.pdf-info .banner { --sq: 14px; }
+.pdf-canvas { overflow: auto; background: var(--canvas); padding: 20px 24px 120px; }
+.pdf-page { position: relative; margin: 0 auto 20px; background: #fff; box-shadow: var(--page-shadow); }
+.pdf-page canvas { display: block; width: 100%; height: 100%; }
+.pdf-page .textLayer { position: absolute; inset: 0; overflow: hidden; opacity: .25; line-height: 1; -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 1; }
+.pdf-page .textLayer span, .pdf-page .textLayer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.pdf-page .textLayer ::selection { background: rgba(0,100,255,.35); }
+.pdf-page .annots { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pdfv.tool-note .annots, .pdfv.tool-highlight .annots { pointer-events: auto; cursor: crosshair; }
+.annot-hl { position: absolute; background: rgba(255,214,10,.38); mix-blend-mode: multiply; pointer-events: auto; border-radius: 2px; }
+.annot-hl.sel { outline: 2px solid var(--accent); }
+.annot-note { position: absolute; pointer-events: auto; min-width: 120px; max-width: 280px; padding: 5px 7px; font-family: Helvetica, Arial, sans-serif; font-size: 11px; line-height: 1.25; background: #FFFAD9; color: #262626; border: 0.75px solid #D9BF4D; border-radius: 3px; white-space: pre-wrap; user-select: text; cursor: text; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.annot-note:focus { outline: 2px solid var(--accent); }
+.annot-note .x { position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%; border: 0; background: #1D1D1F; color: #fff; display: none; place-items: center; padding: 0; }
+.annot-note:hover .x, .annot-note:focus-within .x { display: grid; }
+.annot-note .x svg { width: 10px; height: 10px; stroke-width: 2.6; }
+.annot-note .t { outline: none; }
+.pdf-zoom { font-size: 13px; color: var(--label-2); min-width: 44px; text-align: center; }

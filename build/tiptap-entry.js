@@ -1,0 +1,10 @@
+export { Editor, Extension, Node, Mark, mergeAttributes, getText } from '@tiptap/core';
+export { StarterKit } from '@tiptap/starter-kit';
+export { TextStyle, Color, FontFamily, FontSize } from '@tiptap/extension-text-style';
+export { TextAlign } from '@tiptap/extension-text-align';
+export { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table';
+export { Image } from '@tiptap/extension-image';
+export { Highlight } from '@tiptap/extension-highlight';
+export { Placeholder, CharacterCount } from '@tiptap/extensions';
+export { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state';
+export { Decoration, DecorationSet } from '@tiptap/pm/view';

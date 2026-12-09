@@ -1,0 +1,21 @@
+const { _electron: electron } = require('playwright');
+const path = require('path'); const fs = require('fs');
+(async () => {
+  const lib = '/tmp/qlib-probe'; fs.rmSync(lib, { recursive: true, force: true });
+  const app = await electron.launch({ args: [path.join(__dirname, '..'), '--no-sandbox'], env: { ...process.env, QUILL_LIBRARY: lib, QUILL_TEST: '1' } });
+  const win = await app.firstWindow();
+  win.on('pageerror', e => console.log('ERR', e.message));
+  await win.setViewportSize({ width: 1440, height: 900 });
+  await win.waitForSelector('.home');
+  await win.evaluate((p) => P.importPaths([p]), path.join(__dirname, 'fixtures/brochure.pdf'));
+  await win.waitForSelector('.pdf-page canvas'); await win.waitForTimeout(1000);
+  await win.click('.seg >> text=Note');
+  console.log('classes', await win.evaluate(() => document.querySelector('.pdfv').className));
+  const box = await win.locator('.pdf-page').first().boundingBox();
+  const hit = await win.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e.className + ' / ' + getComputedStyle(document.querySelector('.annots')).pointerEvents; }, [box.x + box.width * 0.6, box.y + box.height * 0.3]);
+  console.log('hit', hit);
+  await win.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.3);
+  await win.waitForTimeout(200);
+  console.log('notes', await win.locator('.annot-note').count(), 'active', await win.evaluate(() => document.activeElement.className));
+  await app.close();
+})();

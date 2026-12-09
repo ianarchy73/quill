@@ -1,0 +1,58 @@
+/* Presilda tokens — every design value lives here */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --w-regular: 400; --w-medium: 500; --w-semibold: 600;
+
+  --r-core: 34px; --r-card: 26px; --r-petal: 24px; --r-sheet: 24px; --r-panel: 18px; --r-control: 12px;
+  --gap: 12px;
+
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.34,1.4,.64,1);
+  --ease-in: cubic-bezier(.4,0,1,1);
+  --t-fast: 150ms; --t-med: 280ms; --t-slow: 460ms;
+
+  --on-color: #FFFFFF;
+  --sidebar-w: 248px;
+  --inspector-w: 272px;
+  --topbar-h: 52px;
+  --toolbar-h: 46px;
+  --page-gap: 28px;
+}
+
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #1C1C1E; --surface: #2C2C2E; --surface-2: #3A3A3C;
+  --label: #F5F5F7; --label-2: rgba(235,235,245,.62); --label-3: rgba(235,235,245,.32);
+  --separator: rgba(84,84,88,.6); --fill: rgba(120,120,128,.24); --fill-2: rgba(120,120,128,.16);
+  --accent: #0A84FF; --red: #FF453A;
+  --done-card: #2C2C2E; --done-ink: rgba(235,235,245,.55); --done-check: #48484A;
+  --input: #1C1C1E; --seg-on: #636366;
+  --glass: rgba(255,255,255,.055); --glass-line: rgba(255,255,255,.13); --tint: 20%; --tint-line: 42%;
+  --scrim: rgba(0,0,0,.45); --sheet-shadow: rgba(0,0,0,.55);
+  --sidebar: #232325;
+  /* writing surface */
+  --canvas: #161618; --paper: #232325; --paper-line: rgba(255,255,255,.06);
+  --doc-ink: #E8E6E1; --doc-muted: rgba(232,230,225,.62); --doc-rule: rgba(232,230,225,.2);
+  --doc-table-head: rgba(255,255,255,.05); --doc-mark: rgba(255,214,10,.32);
+  --page-shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 28px rgba(0,0,0,.35);
+  --find: rgba(255,214,10,.35); --find-current: rgba(255,159,10,.75);
+}
+
+html[data-mode="light"] {
+  color-scheme: light;
+  --bg: #F5F5F7; --surface: #FFFFFF; --surface-2: #F2F2F7;
+  --label: #1D1D1F; --label-2: rgba(60,60,67,.64); --label-3: rgba(60,60,67,.3);
+  --separator: rgba(60,60,67,.18); --fill: rgba(120,120,128,.14); --fill-2: rgba(120,120,128,.08);
+  --accent: #007AFF; --red: #FF3B30;
+  --done-card: #E5E5EA; --done-ink: rgba(60,60,67,.6); --done-check: #D1D1D6;
+  --input: #F2F2F7; --seg-on: #FFFFFF;
+  --glass: rgba(255,255,255,.66); --glass-line: rgba(0,0,0,.08); --tint: 13%; --tint-line: 32%;
+  --scrim: rgba(0,0,0,.25); --sheet-shadow: rgba(0,0,0,.18);
+  --sidebar: #ECECEE;
+  /* writing surface: ivory paper, charcoal ink */
+  --canvas: #E9E7E2; --paper: #FFFDF7; --paper-line: rgba(0,0,0,.05);
+  --doc-ink: #26251F; --doc-muted: #6B6960; --doc-rule: #D8D4CA;
+  --doc-table-head: #F3F0E8; --doc-mark: #FFF0A0;
+  --page-shadow: 0 1px 2px rgba(40,30,10,.10), 0 6px 22px rgba(40,30,10,.08);
+  --find: rgba(255,204,0,.45); --find-current: rgba(255,149,0,.7);
+}

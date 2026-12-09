@@ -1,0 +1,40 @@
+/* Document typography — shared by the editor canvas and the PDF renderer.
+   Top-level blocks only use margin-bottom (never margin-top) so on-screen pagination can measure them. */
+.doc {
+  font-family: var(--doc-font, Georgia), Georgia, serif;
+  font-size: var(--doc-size, 12pt);
+  line-height: var(--doc-lh, 1.5);
+  color: var(--doc-ink);
+  font-variant-numeric: normal;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+.doc > *, .doc li > *, .doc blockquote > * { margin-top: 0; }
+.doc p { margin: 0 0 var(--doc-after, 8pt); text-indent: var(--doc-first, 0); min-height: 1em; }
+.doc li > p, .doc td > p, .doc th > p { text-indent: 0; }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc h5, .doc h6 { font-weight: 600; margin: 0 0 .35em; text-indent: 0; letter-spacing: -0.01em; }
+.doc h1 { font-size: 2em; line-height: 1.2; padding-top: .4em; }
+.doc h2 { font-size: 1.5em; line-height: 1.25; padding-top: .45em; }
+.doc h3 { font-size: 1.25em; line-height: 1.3; padding-top: .4em; }
+.doc h4 { font-size: 1.1em; line-height: 1.35; padding-top: .3em; }
+.doc h5, .doc h6 { font-size: 1em; line-height: 1.4; padding-top: .3em; }
+.doc > h1:first-child, .doc > h2:first-child, .doc > h3:first-child { padding-top: 0; }
+.doc blockquote { margin: 0 0 var(--doc-after, 8pt); padding: .1em 0 .1em 1.1em; border-left: 3px solid var(--doc-rule); color: var(--doc-muted); font-style: italic; }
+.doc blockquote > :last-child { margin-bottom: 0; }
+.doc ul, .doc ol { margin: 0 0 var(--doc-after, 8pt); padding-left: 1.6em; }
+.doc li { margin: 0; }
+.doc li > p { margin-bottom: .2em; }
+.doc li > ul, .doc li > ol { margin-bottom: .2em; }
+.doc hr { border: 0; border-top: 1px solid var(--doc-rule); margin: 0 0 1em; padding-top: .9em; height: 0; box-sizing: content-box; background: none; }
+.doc img { max-width: 100%; height: auto; display: inline-block; }
+.doc p:has(> img:only-child) { text-indent: 0; }
+.doc a { color: #2F6BD8; text-decoration: underline; text-underline-offset: 2px; }
+.doc mark { background: var(--doc-mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.doc table { border-collapse: collapse; width: 100%; margin: 0 0 var(--doc-after, 8pt); table-layout: fixed; }
+.doc td, .doc th { border: 1px solid var(--doc-rule); padding: 4px 8px; vertical-align: top; text-align: left; }
+.doc th { background: var(--doc-table-head); font-weight: 600; }
+.doc td > :last-child, .doc th > :last-child { margin-bottom: 0; }
+.doc .tableWrapper { margin: 0 0 var(--doc-after, 8pt); overflow-x: auto; }
+.doc .tableWrapper table { margin: 0; }
+.doc s { text-decoration-thickness: 1px; }
